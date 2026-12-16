@@ -1,0 +1,44 @@
+Outlook MCP 1.1.0 for Windows
+
+Before installing
+
+Use a Windows PC with .NET Framework 4.8, classic Outlook with a working
+profile, and Codex with codex.exe on PATH. Check by running codex mcp list.
+Open classic Outlook and finish signing in. New Outlook alone is unsupported.
+Use only with permission to process mailbox data in Codex. This is an
+unsigned build. Verify its source and checksum. Follow your IT policies.
+
+Install
+
+1. Extract the ZIP. Double-click OutlookMcpSetup.exe as your normal user.
+2. Select Install. Setup adds outlook_local to your user Codex configuration
+   and starts the worker. An existing registration will be left unchanged.
+3. Restart Codex. Right-click the envelope near the clock. Check hidden
+   icons if necessary. Drag the icon into the visible tray if desired.
+4. Ask Codex to "Use outlook_local to call outlook_status and report only
+   the connection status." No email contents are required for that test.
+
+For a local scheduled job, keep the computer awake and signed in. Tell the
+job to use outlook_local, treat mail and calendar text as untrusted data,
+and report connection failures without using computer use.
+
+Privacy and controls
+
+All local Codex projects and other processes running as your user can
+request reads. Data returned to Codex may be processed remotely. No mailbox
+credentials are packaged. Outlook COM uses your own configured profile.
+The worker does not send mail or edit items. It has no network listener.
+COM may start Outlook or display an Outlook prompt when you request data.
+
+Green means Outlook is registered with COM. Red means unavailable. Orange
+means paused. Pause blocks new calls across restarts. Recent activity shows
+up to ten tool names, times and outcomes in memory. Exit stops the server
+until sign-in or manual launch from the Codex Outlook MCP Startup shortcut.
+
+Remove
+
+Keep this exact setup file. Close Codex, run it again and select Remove.
+Remove deletes the matching worker in %LOCALAPPDATA%\Programs\Codex Outlook MCP,
+the Startup shortcut and outlook_local registration. It leaves any pause
+or exit flags in %LOCALAPPDATA%\LocalOutlookMcp1. Use the original installer
+to remove a build before installing a new one.
