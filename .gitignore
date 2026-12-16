@@ -1,0 +1,13 @@
+*.exe
+*.bak
+*.log
+*.pdb
+*.zip
+*.lnk
+package-test/
+release/
+.vs/
+bin/
+obj/
+*.user
+.env*
